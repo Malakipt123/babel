@@ -1,6 +1,6 @@
 # Prompts para o CTO.new (T0 → T9)
 
-> **T0, T1, T2, T3, T4, T6 e T7 já estão feitos** (pelo Claude, ver README → "Estado da extensão"). Falta só **T5, T8 e T9**: usar esses prompts, e dizer ao agente que o resto já existe.
+> **Todos os tickets (T0–T9) já foram feitos pelo Claude** (ver README → "Estado da extensão"). Estes prompts ficam como referência, ou para pedir alterações ao CTO.new no mesmo formato.
 
 Como usar:
 1. Carregar primeiro todos os ficheiros do projeto no repositório `babel` (o agente precisa do `README.md`, `TICKETS.md` e da pasta `brand/`).

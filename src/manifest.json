@@ -1,0 +1,82 @@
+{
+  "manifest_version": 3,
+  "name": "Babelbee: Reply to Buyers in Any Language",
+  "short_name": "Babelbee",
+  "version": "0.0.0",
+  "description": "Translate buyer messages and reply in their language in seconds. For marketplace sellers. No API key.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Open Babelbee",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/index.html"
+  },
+  "options_ui": {
+    "page": "options/index.html",
+    "open_in_tab": true
+  },
+  "permissions": ["storage", "contextMenus", "sidePanel", "activeTab", "scripting"],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*", "https://api.polar.sh/*"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.etsy.com/*",
+        "https://*.ebay.com/*",
+        "https://*.ebay.co.uk/*",
+        "https://*.ebay.de/*",
+        "https://*.ebay.fr/*",
+        "https://*.ebay.it/*",
+        "https://*.ebay.es/*",
+        "https://*.ebay.com.au/*",
+        "https://*.ebay.ca/*",
+        "https://*.ebay.nl/*",
+        "https://*.ebay.at/*",
+        "https://*.ebay.ie/*",
+        "https://*.ebay.pl/*",
+        "https://*.ebay.be/*",
+        "https://*.ebay.ch/*",
+        "https://www.vinted.fr/*",
+        "https://www.vinted.de/*",
+        "https://www.vinted.es/*",
+        "https://www.vinted.it/*",
+        "https://www.vinted.nl/*",
+        "https://www.vinted.pl/*",
+        "https://www.vinted.pt/*",
+        "https://www.vinted.be/*",
+        "https://www.vinted.at/*",
+        "https://www.vinted.co.uk/*",
+        "https://www.vinted.com/*",
+        "https://www.vinted.lt/*",
+        "https://www.vinted.cz/*",
+        "https://www.vinted.sk/*",
+        "https://www.vinted.hu/*",
+        "https://www.vinted.ro/*",
+        "https://www.vinted.se/*",
+        "https://www.vinted.fi/*",
+        "https://www.vinted.dk/*",
+        "https://www.vinted.gr/*",
+        "https://www.vinted.lu/*",
+        "https://www.vinted.hr/*",
+        "https://www.vinted.ie/*",
+        "https://www.depop.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

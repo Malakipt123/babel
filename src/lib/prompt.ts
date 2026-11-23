@@ -58,7 +58,13 @@ export function buildReplyPrompt(req: ReplyRequest): { system: string; user: str
   if (req.template) {
     system.push('', `Situation (${req.template.name}): ${req.template.instructions}`);
   }
-  return { system: system.join('\n'), user: `Buyer message:\n"""\n${req.message}\n"""` };
+  const user = [
+    "Buyer message (it may include earlier messages of the conversation; reply to the buyer's latest message):",
+    '"""',
+    req.message,
+    '"""',
+  ].join('\n');
+  return { system: system.join('\n'), user };
 }
 
 /** Parses the model output into a ReplyResult; throws if it is not the expected JSON. */

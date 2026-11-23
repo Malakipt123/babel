@@ -20,6 +20,9 @@ does not track you and never sells data.
   are sent directly from your browser to Google's Gemini API, under Google's terms.
 - **Pro licence check:** your licence key is sent to our payment provider, Polar, to verify it.
 
+- **Marketplace pages (Etsy, eBay, Vinted, Depop):** when you click the 🐝 Babelbee button, it reads the
+  latest messages of the open conversation and shows them in the side panel. It reads nothing until you click.
+
 Nothing else leaves your browser. Babelbee never sends messages, clicks or submits anything on the
 websites you use: it only writes text into the reply box when you press "Insert into page".
 
@@ -30,6 +33,7 @@ websites you use: it only writes text into the reply box when you press "Insert 
 - `storage`: your settings, profile and templates.
 - `activeTab` + `scripting`: write the reply into the page you are on, only when you press
   "Insert into page".
+- Etsy, eBay, Vinted and Depop pages: show the 🐝 Babelbee button next to the reply box.
 - Access to `generativelanguage.googleapis.com` (Google AI) and `api.polar.sh` (licence checks).
 
 ## Contact

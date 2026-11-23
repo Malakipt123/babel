@@ -63,19 +63,21 @@ Os 5 $ pagam-se com a **primeira pré-venda** (lifetime 49 $). Custo do nosso bo
 
 ## Estado da extensão (novembro 2026)
 
-**Feito e testado** (testes unitários + teste num Chromium real com a IA simulada):
+**Feito e testado** (33 testes unitários com cobertura ≥70% no CI, e testes num Chromium real com a IA simulada):
 - Selecionar texto em qualquer site → clique direito → **Reply with Babelbee** → abre o painel lateral com a mensagem.
+- Botão **🐝 Babelbee** junto à caixa de resposta no Etsy, eBay, Vinted e Depop: lê as últimas mensagens da conversa e abre o painel.
 - Tradução da mensagem para a língua do vendedor + resposta na língua do comprador + tradução de volta, numa só chamada à IA.
-- IA: Chrome built-in (Gemini Nano, no computador) ou chave Google AI grátis do vendedor; modo automático escolhe.
+- IA: Chrome built-in (Gemini Nano, no computador) ou chave Google AI grátis do vendedor; o modo automático escolhe.
 - 4 tons, 7 modelos de resposta + modelos próprios, perfil da loja (a IA só usa esses factos).
-- **Inserir na página** (escreve na caixa de resposta onde o vendedor clicou; nunca envia), Copiar, Tentar de novo.
+- **Inserir na página** (escreve na caixa de resposta; nunca envia), Copiar, Tentar de novo.
 - Plano grátis (15 respostas/mês, 3 modelos próprios) e licença Pro via Polar (ativar, revalidar a cada 7 dias, 14 dias offline).
-- Página de boas-vindas na instalação; política de privacidade (`PRIVACY.md`).
+- Página de boas-vindas na instalação, `PRIVACY.md`, `OPERATIONS.md` (manual para quem gere ou compra o negócio), `CHANGELOG.md`.
 
-**Ainda por fazer:**
+**Ainda por fazer (precisa de si ou de um teste real):**
 - Preencher `POLAR_ORGANIZATION_ID` e `CHECKOUT_URLS` em `src/lib/license.ts` (até lá, a secção de licença fica escondida).
-- Testar "Inserir na página" e a IA built-in em sites e computadores reais (não é possível simular aqui).
-- T5 (botão dentro das páginas do Etsy/eBay/Vinted), T8 (textos de loja já existem em `STORE_LISTING.md`), T9 (`OPERATIONS.md`).
+- Testar no seu PC com uma chave Google AI real, e no Etsy/eBay/Vinted reais: a leitura da conversa usa regras genéricas
+  e pode precisar de afinação por site (ver `OPERATIONS.md`, secção 4).
+- Link do Tally na landing (`site/index.html`).
 
 ## Development
 
@@ -89,13 +91,16 @@ Requires Node.js 22+.
 | `npm run lint` | ESLint + Prettier check |
 | `npm run format` | Format the code with Prettier |
 | `npm test` | Unit tests (Vitest) |
+| `npm run test:coverage` | Unit tests with coverage (CI requires ≥70% on `src/lib`) |
 | `npm run package` | Build and zip `dist/` into `release/babelbee-<version>.zip` for the stores |
+| `npm version patch` | Bump the version (the manifest takes it from `package.json`) |
 
 Load the extension: `chrome://extensions` (or `edge://extensions`) → enable **Developer mode** →
 **Load unpacked** → choose the `dist/` folder. Clicking the toolbar icon opens the side panel.
 
-Layout: `src/background/` (service worker, context menu), `src/sidepanel/`, `src/options/`
-`src/lib/` (AI providers, prompt, licence, usage, templates; unit-tested), `public/manifest.json`.
+Layout: `src/background/` (service worker, context menu), `src/sidepanel/`, `src/options/`,
+`src/content/` (button on marketplace pages, built separately as `content.js`), `src/manifest.json`,
+`src/lib/` (AI providers, prompt, licence, usage, templates; unit-tested). Releases: see `OPERATIONS.md`.
 Icons come from `brand/` and are copied into `dist/icons/` by the build.
 
 CI (`.github/workflows/ci.yml`) runs lint, tests and build on every pull request and uploads

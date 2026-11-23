@@ -79,6 +79,7 @@ function applyPending(pending: PendingMessage | undefined) {
   lastPendingAt = pending.at;
   message.value = pending.text;
   sourceTabId = pending.tabId;
+  if (pending.tabId) void chrome.action.setBadgeText({ tabId: pending.tabId, text: '' });
   result.hidden = true;
   setStatus('');
   message.focus();
@@ -161,12 +162,22 @@ async function insert() {
     return;
   }
   try {
-    const [res] = await chrome.scripting.executeScript({
-      target: { tabId },
-      func: insertIntoFocusedField,
-      args: [reply.value],
-    });
-    if (res?.result === 'inserted') {
+    let outcome: 'inserted' | 'no-field';
+    try {
+      // On marketplace pages the content script knows which reply box the seller used.
+      outcome = await chrome.tabs.sendMessage(tabId, {
+        type: 'babelbee:insert',
+        text: reply.value,
+      });
+    } catch {
+      const [res] = await chrome.scripting.executeScript({
+        target: { tabId },
+        func: insertIntoFocusedField,
+        args: [reply.value, null],
+      });
+      outcome = res?.result ?? 'no-field';
+    }
+    if (outcome === 'inserted') {
       setStatus('Reply inserted. Check it and press send on the page.');
     } else {
       setStatus(
