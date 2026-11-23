@@ -7,11 +7,52 @@
     <link rel="stylesheet" href="../styles.css" />
   </head>
   <body>
-    <header><img src="../icons/icon-48.png" alt="" /><span id="product"></span></header>
-    <main class="card">
-      <p>Select a buyer message on any page to get started.</p>
-      <p class="muted">Reply generation arrives in the next version.</p>
-    </main>
+    <header>
+      <img src="../icons/icon-48.png" alt="" /><span>Babelbee</span>
+      <a id="open-settings" class="header-link" href="#">Settings</a>
+    </header>
+
+    <section class="stack">
+      <label for="message">Buyer message</label>
+      <textarea
+        id="message"
+        rows="5"
+        placeholder="Select a buyer message on any page, right-click and choose “Reply with Babelbee”, or paste it here."
+      ></textarea>
+
+      <div class="row" id="tones" role="radiogroup" aria-label="Tone"></div>
+
+      <label for="template">Situation <span class="muted">(optional)</span></label>
+      <select id="template"></select>
+
+      <button id="generate" class="primary">Translate &amp; reply</button>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section id="result" class="stack" hidden>
+      <div class="card">
+        <div class="label" id="translation-label">Buyer says</div>
+        <p id="translation" class="pre"></p>
+      </div>
+      <div>
+        <label for="reply" id="reply-label">Reply</label>
+        <textarea id="reply" rows="7"></textarea>
+        <div class="back">
+          <span id="back-label" class="label"></span>
+          <p id="back" class="pre"></p>
+        </div>
+      </div>
+      <div class="row">
+        <button id="insert" class="primary">Insert into page</button>
+        <button id="copy">Copy</button>
+        <button id="again">Try again</button>
+      </div>
+      <p class="muted small">
+        Babelbee never sends anything. You review the reply and press send yourself.
+      </p>
+    </section>
+
+    <footer id="plan" class="muted small"></footer>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>

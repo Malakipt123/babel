@@ -30,5 +30,6 @@
     "page": "options/index.html",
     "open_in_tab": true
   },
-  "permissions": ["storage", "contextMenus", "sidePanel", "activeTab"]
+  "permissions": ["storage", "contextMenus", "sidePanel", "activeTab", "scripting"],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*", "https://api.polar.sh/*"]
 }

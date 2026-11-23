@@ -1,6 +1,6 @@
 # Prompts para o CTO.new (T0 → T9)
 
-> **T0 já está feito** (base da extensão, CI e ícones). Depois de este código estar no `main`, **começar pelo prompt T1**.
+> **T0, T1, T2, T3, T4, T6 e T7 já estão feitos** (pelo Claude, ver README → "Estado da extensão"). Falta só **T5, T8 e T9**: usar esses prompts, e dizer ao agente que o resto já existe.
 
 Como usar:
 1. Carregar primeiro todos os ficheiros do projeto no repositório `babel` (o agente precisa do `README.md`, `TICKETS.md` e da pasta `brand/`).

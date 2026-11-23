@@ -61,6 +61,22 @@ Os 5 $ pagam-se com a **primeira pré-venda** (lifetime 49 $). Custo do nosso bo
 - **Pro:** 9 $/mês ou 79 $/ano — respostas ilimitadas, modelos ilimitados, várias lojas
 - **Lifetime de lançamento:** 49 $ (só os primeiros 50 — dá caixa inicial e testemunhos)
 
+## Estado da extensão (novembro 2026)
+
+**Feito e testado** (testes unitários + teste num Chromium real com a IA simulada):
+- Selecionar texto em qualquer site → clique direito → **Reply with Babelbee** → abre o painel lateral com a mensagem.
+- Tradução da mensagem para a língua do vendedor + resposta na língua do comprador + tradução de volta, numa só chamada à IA.
+- IA: Chrome built-in (Gemini Nano, no computador) ou chave Google AI grátis do vendedor; modo automático escolhe.
+- 4 tons, 7 modelos de resposta + modelos próprios, perfil da loja (a IA só usa esses factos).
+- **Inserir na página** (escreve na caixa de resposta onde o vendedor clicou; nunca envia), Copiar, Tentar de novo.
+- Plano grátis (15 respostas/mês, 3 modelos próprios) e licença Pro via Polar (ativar, revalidar a cada 7 dias, 14 dias offline).
+- Página de boas-vindas na instalação; política de privacidade (`PRIVACY.md`).
+
+**Ainda por fazer:**
+- Preencher `POLAR_ORGANIZATION_ID` e `CHECKOUT_URLS` em `src/lib/license.ts` (até lá, a secção de licença fica escondida).
+- Testar "Inserir na página" e a IA built-in em sites e computadores reais (não é possível simular aqui).
+- T5 (botão dentro das páginas do Etsy/eBay/Vinted), T8 (textos de loja já existem em `STORE_LISTING.md`), T9 (`OPERATIONS.md`).
+
 ## Development
 
 Requires Node.js 22+.
@@ -78,8 +94,8 @@ Requires Node.js 22+.
 Load the extension: `chrome://extensions` (or `edge://extensions`) → enable **Developer mode** →
 **Load unpacked** → choose the `dist/` folder. Clicking the toolbar icon opens the side panel.
 
-Layout: `src/background/` (service worker), `src/sidepanel/`, `src/options/`, `src/content/`
-(marketplace pages, T5), `src/lib/` (shared, unit-tested code), `public/manifest.json`.
+Layout: `src/background/` (service worker, context menu), `src/sidepanel/`, `src/options/`
+`src/lib/` (AI providers, prompt, licence, usage, templates; unit-tested), `public/manifest.json`.
 Icons come from `brand/` and are copied into `dist/icons/` by the build.
 
 CI (`.github/workflows/ci.yml`) runs lint, tests and build on every pull request and uploads

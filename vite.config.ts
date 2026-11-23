@@ -14,7 +14,7 @@ function brandIcons(): Plugin {
         this.emitFile({
           type: 'asset',
           fileName: `icons/icon-${size}.png`,
-          source: readFileSync(resolve(__dirname, `brand/icon-${size}.png`)),
+          source: readFileSync(resolve(import.meta.dirname, `brand/icon-${size}.png`)),
         });
       }
     },
@@ -24,16 +24,16 @@ function brandIcons(): Plugin {
 export default defineConfig({
   root: 'src',
   base: './',
-  publicDir: resolve(__dirname, 'public'),
+  publicDir: resolve(import.meta.dirname, 'public'),
   plugins: [brandIcons()],
   build: {
-    outDir: resolve(__dirname, 'dist'),
+    outDir: resolve(import.meta.dirname, 'dist'),
     emptyOutDir: true,
     rollupOptions: {
       input: {
-        sidepanel: resolve(__dirname, 'src/sidepanel/index.html'),
-        options: resolve(__dirname, 'src/options/index.html'),
-        background: resolve(__dirname, 'src/background/index.ts'),
+        sidepanel: resolve(import.meta.dirname, 'src/sidepanel/index.html'),
+        options: resolve(import.meta.dirname, 'src/options/index.html'),
+        background: resolve(import.meta.dirname, 'src/background/index.ts'),
       },
       output: {
         entryFileNames: '[name].js',
@@ -43,7 +43,7 @@ export default defineConfig({
     },
   },
   test: {
-    root: __dirname,
+    root: import.meta.dirname,
     include: ['src/**/*.test.ts'],
   },
 });

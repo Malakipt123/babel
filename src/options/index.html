@@ -6,11 +6,138 @@
     <title>Babelbee settings</title>
     <link rel="stylesheet" href="../styles.css" />
   </head>
-  <body>
-    <header><img src="../icons/icon-48.png" alt="" /><span id="product"></span></header>
-    <main class="card">
-      <p>Shop profile, templates and AI settings will appear here.</p>
-    </main>
+  <body class="page">
+    <header><img src="../icons/icon-48.png" alt="" /><span>Babelbee settings</span></header>
+
+    <section id="welcome" class="card welcome" hidden>
+      <h1>Welcome to Babelbee 🐝</h1>
+      <ol>
+        <li>
+          Choose your language and fill in your shop profile below. Babelbee only uses these facts.
+        </li>
+        <li>Check that the AI works: the browser's built-in AI, or a free Google AI key.</li>
+        <li>
+          On any page, select a buyer message, right-click and choose <b>Reply with Babelbee</b>.
+        </li>
+      </ol>
+      <p class="muted">
+        Babelbee never sends messages for you. You always review and press send yourself.
+      </p>
+    </section>
+
+    <form id="settings-form" class="card stack">
+      <h2>Language and AI</h2>
+      <label for="sellerLanguage">Your language (you read translations in it)</label>
+      <select id="sellerLanguage"></select>
+
+      <label for="defaultTone">Default tone</label>
+      <select id="defaultTone"></select>
+
+      <label for="provider">AI</label>
+      <select id="provider">
+        <option value="auto">Automatic (recommended)</option>
+        <option value="builtin">Built-in browser AI only (on this computer)</option>
+        <option value="gemini">Google AI with my own free key</option>
+      </select>
+      <p id="builtin-status" class="muted small"></p>
+
+      <label for="geminiKey">Google AI key <span class="muted">(optional, free)</span></label>
+      <input id="geminiKey" type="password" autocomplete="off" spellcheck="false" />
+      <p class="muted small">
+        Get a free key at
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener"
+          >aistudio.google.com/apikey</a
+        >. It stays on this computer and is only sent to Google.
+      </p>
+      <div class="row">
+        <button type="submit" class="primary">Save</button>
+        <button type="button" id="test-ai">Test the AI</button>
+      </div>
+      <p id="settings-status" class="status" role="status"></p>
+    </form>
+
+    <form id="profile-form" class="card stack">
+      <h2>Shop profile</h2>
+      <p class="muted small">
+        Babelbee uses only these facts and never invents dates, prices or refunds.
+      </p>
+      <div class="grid2">
+        <div><label for="shopName">Shop name</label><input id="shopName" /></div>
+        <div>
+          <label for="signature">Sign replies as</label
+          ><input id="signature" placeholder="e.g. Ana" />
+        </div>
+        <div>
+          <label for="processingTime">Processing time</label
+          ><input id="processingTime" placeholder="e.g. 1–3 business days" />
+        </div>
+        <div>
+          <label for="shippingDomestic">Shipping (domestic)</label
+          ><input id="shippingDomestic" placeholder="e.g. 2–4 business days" />
+        </div>
+        <div>
+          <label for="shippingInternational">Shipping (international)</label
+          ><input id="shippingInternational" placeholder="e.g. 7–14 business days" />
+        </div>
+        <div class="check">
+          <label><input id="customOrders" type="checkbox" /> I accept custom orders</label>
+        </div>
+      </div>
+      <label for="returnPolicy">Returns and refunds</label>
+      <textarea
+        id="returnPolicy"
+        rows="3"
+        placeholder="e.g. Returns accepted within 14 days of delivery."
+      ></textarea>
+      <label for="notes">Other notes <span class="muted">(optional)</span></label>
+      <textarea
+        id="notes"
+        rows="2"
+        placeholder="e.g. All items are handmade, colours may vary slightly."
+      ></textarea>
+      <div class="row"><button type="submit" class="primary">Save profile</button></div>
+      <p id="profile-status" class="status" role="status"></p>
+    </form>
+
+    <section class="card stack">
+      <h2>Reply templates</h2>
+      <p class="muted small">
+        Pick one in the side panel to steer the reply for common situations.
+      </p>
+      <ul id="template-list" class="templates"></ul>
+      <form id="template-form" class="stack">
+        <input type="hidden" id="template-id" />
+        <label for="template-name">Name</label>
+        <input id="template-name" maxlength="60" required />
+        <label for="template-instructions">What should the reply do?</label>
+        <textarea id="template-instructions" rows="3" required></textarea>
+        <div class="row">
+          <button type="submit" class="primary" id="template-save">Add template</button>
+          <button type="button" id="template-cancel" hidden>Cancel</button>
+          <button type="button" id="template-reset">Restore default templates</button>
+        </div>
+        <p id="template-status" class="status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card stack">
+      <h2>Plan</h2>
+      <p id="plan-summary"></p>
+      <div id="upgrade" class="row"></div>
+      <form id="license-form" class="stack">
+        <label for="license-key">Pro licence key</label>
+        <input id="license-key" autocomplete="off" spellcheck="false" />
+        <div class="row">
+          <button type="submit" class="primary" id="license-activate">Activate</button>
+          <button type="button" id="license-deactivate" hidden>Deactivate on this computer</button>
+        </div>
+        <p id="license-status" class="status" role="status"></p>
+      </form>
+    </section>
+
+    <footer class="muted small">
+      Babelbee is an independent tool, not affiliated with Etsy, eBay, Vinted or Depop.
+    </footer>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>
