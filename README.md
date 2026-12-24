@@ -60,3 +60,48 @@ Os 5 $ pagam-se com a **primeira pré-venda** (lifetime 49 $). Custo do nosso bo
 - **Free:** 15 respostas/mês, 3 modelos
 - **Pro:** 9 $/mês ou 79 $/ano — respostas ilimitadas, modelos ilimitados, várias lojas
 - **Lifetime de lançamento:** 49 $ (só os primeiros 50 — dá caixa inicial e testemunhos)
+
+## Estado da extensão (novembro 2026)
+
+**Feito e testado** (33 testes unitários com cobertura ≥70% no CI, e testes num Chromium real com a IA simulada):
+- Selecionar texto em qualquer site → clique direito → **Reply with Babelbee** → abre o painel lateral com a mensagem.
+- Botão **🐝 Babelbee** junto à caixa de resposta no Etsy, eBay, Vinted e Depop: lê as últimas mensagens da conversa e abre o painel.
+- Tradução da mensagem para a língua do vendedor + resposta na língua do comprador + tradução de volta, numa só chamada à IA.
+- IA: Chrome built-in (Gemini Nano, no computador) ou chave Google AI grátis do vendedor; o modo automático escolhe.
+- 4 tons, 7 modelos de resposta + modelos próprios, perfil da loja (a IA só usa esses factos).
+- **Inserir na página** (escreve na caixa de resposta; nunca envia), Copiar, Tentar de novo.
+- Plano grátis (15 respostas/mês, 3 modelos próprios) e licença Pro via Polar (ativar, revalidar a cada 7 dias, 14 dias offline).
+- Página de boas-vindas na instalação, `PRIVACY.md`, `OPERATIONS.md` (manual para quem gere ou compra o negócio), `CHANGELOG.md`.
+
+**Ainda por fazer (precisa de si ou de um teste real):**
+- Preencher `POLAR_ORGANIZATION_ID` e `CHECKOUT_URLS` em `src/lib/license.ts` (até lá, a secção de licença fica escondida).
+- Testar no seu PC com uma chave Google AI real, e no Etsy/eBay/Vinted reais: a leitura da conversa usa regras genéricas
+  e pode precisar de afinação por site (ver `OPERATIONS.md`, secção 4).
+- Link do Tally na landing (`site/index.html`).
+
+## Development
+
+Requires Node.js 22+.
+
+| Command | What it does |
+|---|---|
+| `npm install` | Install dependencies |
+| `npm run build` | Type-check and build the extension into `dist/` |
+| `npm run dev` | Rebuild `dist/` on every change |
+| `npm run lint` | ESLint + Prettier check |
+| `npm run format` | Format the code with Prettier |
+| `npm test` | Unit tests (Vitest) |
+| `npm run test:coverage` | Unit tests with coverage (CI requires ≥70% on `src/lib`) |
+| `npm run package` | Build and zip `dist/` into `release/babelbee-<version>.zip` for the stores |
+| `npm version patch` | Bump the version (the manifest takes it from `package.json`) |
+
+Load the extension: `chrome://extensions` (or `edge://extensions`) → enable **Developer mode** →
+**Load unpacked** → choose the `dist/` folder. Clicking the toolbar icon opens the side panel.
+
+Layout: `src/background/` (service worker, context menu), `src/sidepanel/`, `src/options/`,
+`src/content/` (button on marketplace pages, built separately as `content.js`), `src/manifest.json`,
+`src/lib/` (AI providers, prompt, licence, usage, templates; unit-tested). Releases: see `OPERATIONS.md`.
+Icons come from `brand/` and are copied into `dist/icons/` by the build.
+
+CI (`.github/workflows/ci.yml`) runs lint, tests and build on every pull request and uploads
+`dist/` as an artifact. `.github/workflows/pages.yml` publishes `site/` to GitHub Pages.

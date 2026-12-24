@@ -81,7 +81,7 @@
     <h1 id="h-title">Every buyer, every language. Answered in seconds.</h1>
     <p class="lead" id="h-lead">Babelbee reads your buyer's message, translates it for you, and writes a friendly reply in <em>their</em> language — using your shop's real policies. You check it, you click send.</p>
     <a class="btn waitlist" href="#" id="h-cta">Join the waitlist — it's free</a>
-    <p class="small">Lifetime deal for the first 50 sellers · No API key · Your messages never leave your browser</p>
+    <p class="small">Lifetime deal for the first 50 sellers · No API key · Private by design</p>
 
     <div class="demo">
       <div class="card bubble"><span class="tag">🇩🇪 Buyer writes</span>„Hallo! Wann kommt meine Bestellung an? Ich brauche sie bis Samstag für ein Geschenk.“</div>
@@ -137,7 +137,7 @@
         <ul><li>15 replies / month</li><li>All languages</li><li>3 custom templates</li><li>All marketplaces</li></ul>
         <a class="btn ghost waitlist" href="#">Join waitlist</a></div>
       <div class="card price"><h3>Pro</h3><div class="amount">$9<small>/mo</small></div>
-        <ul><li>Unlimited replies</li><li>Unlimited templates</li><li>Multiple shops</li><li>or $79/year</li></ul>
+        <ul><li>Unlimited replies</li><li>Unlimited templates</li><li>or $79/year</li></ul>
         <a class="btn ghost waitlist" href="#">Join waitlist</a></div>
       <div class="card price featured"><h3>Lifetime · launch</h3><div class="amount">$49 <small>once</small></div>
         <ul><li>Everything in Pro, forever</li><li>First 50 sellers only</li><li>Shape the roadmap</li></ul>
@@ -149,7 +149,7 @@
   <section>
     <h2 class="center">Questions</h2>
     <details><summary>Is it really free?</summary><p>Yes. The free plan gives you 15 replies every month, forever. Upgrade only if you need more.</p></details>
-    <details><summary>Do I need an OpenAI or Gemini account?</summary><p>No. Babelbee uses the AI built into recent browsers. If your computer doesn't support it, you can optionally paste a free Google AI key — we show you how in one minute.</p></details>
+    <details><summary>Do I need an OpenAI or Gemini account?</summary><p>Often not. Babelbee can use the AI built into recent browsers, which works for sellers who read English, Spanish, French, German or Japanese on a capable computer. Otherwise you paste a free Google AI key — we show you how in one minute.</p></details>
     <details><summary>Will this get my shop banned?</summary><p>Babelbee doesn't automate anything: it never clicks, sends, follows or relists. It only writes text that you review and send yourself.</p></details>
     <details><summary>Which browsers?</summary><p>Microsoft Edge and Google Chrome on desktop. Firefox is on the roadmap.</p></details>
     <details><summary>Does it work alongside Etsy's own AI assistant?</summary><p>Yes. Etsy's assistant only works inside Etsy. Babelbee works on every marketplace and in every language.</p></details>
@@ -176,7 +176,11 @@
   const WAITLIST_URL = "https://tally.so/r/REPLACE_ME";
   const CONTACT_EMAIL = "babelbee.hello@gmail.com";
 
-  document.querySelectorAll(".waitlist").forEach(a => { a.href = WAITLIST_URL; a.target = "_blank"; a.rel = "noopener"; });
+  // Until the form link is filled in, the buttons open an email instead of a broken page.
+  const waitlist = WAITLIST_URL.includes("REPLACE_ME")
+    ? "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Babelbee waitlist")
+    : WAITLIST_URL;
+  document.querySelectorAll(".waitlist").forEach(a => { a.href = waitlist; a.target = "_blank"; a.rel = "noopener"; });
   document.getElementById("contact").href = "mailto:" + CONTACT_EMAIL;
 
   const HERO = {
