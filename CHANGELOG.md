@@ -10,3 +10,9 @@
 - "Insert into page" fills the reply box; Babelbee never sends anything.
 - Free plan (15 replies a month, 3 own templates) and Pro licences through Polar.
 - Welcome page, privacy policy.
+- Google model updated to `gemini-3.5-flash-lite` (2.5 Flash was retired) and no longer stored in settings.
+- Built-in AI is only offered for the languages Chrome supports (en, es, fr, de, ja); other sellers are
+  asked for a free Google AI key.
+- Pro is rechecked from the side panel too, and is kept when Polar is down or busy.
+- A late answer never appears under another buyer's message; "Insert into page" writes only to the visible tab.
+- Clear message when a template or the profile is too long to save.

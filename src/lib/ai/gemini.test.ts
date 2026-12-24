@@ -29,4 +29,15 @@ describe('geminiProvider', () => {
       AIUnavailableError,
     );
   });
+
+  it.each([
+    [400, 'Invalid JSON payload', /Invalid JSON payload/],
+    [404, 'model not found', /update Babelbee/],
+  ])('does not blame the key for HTTP %i', async (status, message, expected) => {
+    const err = await geminiProvider('k', 'm', respond(status, { error: { message } }))
+      .generate(prompt)
+      .catch((e: unknown) => e as Error);
+    expect(err).not.toBeInstanceOf(AIUnavailableError);
+    expect((err as Error).message).toMatch(expected);
+  });
 });

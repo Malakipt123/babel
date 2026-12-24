@@ -3,7 +3,7 @@ import { insertIntoFocusedField } from '../lib/insert';
 import { languageName } from '../lib/languages';
 import { CHECKOUT_URLS, isPro } from '../lib/license';
 import {
-  getLicense,
+  getFreshLicense,
   getPending,
   getProfile,
   getSettings,
@@ -24,12 +24,18 @@ const result = $('result');
 const reply = $<HTMLTextAreaElement>('reply');
 
 let tone: Tone = 'friendly';
-let sourceTabId: number | undefined;
+/** Goes up with each new message or request, so a late answer never lands under another buyer. */
+let requestId = 0;
 let lastPendingAt = 0;
 
 function setStatus(text: string, kind: 'info' | 'error' = 'info') {
   status.textContent = text;
   status.className = `status ${kind}`;
+}
+
+function setBusy(busy: boolean) {
+  generateBtn.disabled = busy;
+  $<HTMLButtonElement>('again').disabled = busy;
 }
 
 function renderTones() {
@@ -59,7 +65,7 @@ async function renderTemplates() {
 
 async function renderPlan() {
   const plan = $('plan');
-  if (isPro(await getLicense(), Date.now())) {
+  if (isPro(await getFreshLicense(), Date.now())) {
     plan.textContent = 'Babelbee Pro · unlimited replies';
     return;
   }
@@ -78,7 +84,7 @@ function applyPending(pending: PendingMessage | undefined) {
   if (!pending || pending.at <= lastPendingAt) return;
   lastPendingAt = pending.at;
   message.value = pending.text;
-  sourceTabId = pending.tabId;
+  requestId++;
   if (pending.tabId) void chrome.action.setBadgeText({ tabId: pending.tabId, text: '' });
   result.hidden = true;
   setStatus('');
@@ -98,16 +104,19 @@ function showResult(r: ReplyResult, sellerLanguage: string) {
 }
 
 async function generate() {
+  if (generateBtn.disabled) return;
   const text = message.value.trim();
   if (!text) {
     setStatus('Paste or select a buyer message first.', 'error');
     return;
   }
+  setBusy(true);
+  const id = ++requestId;
   const [settings, profile, templates, license, usage] = await Promise.all([
     getSettings(),
     getProfile(),
     getTemplates(),
-    getLicense(),
+    getFreshLicense(),
     getUsage(),
   ]);
   const pro = isPro(license, Date.now());
@@ -116,15 +125,16 @@ async function generate() {
       `You have used your ${FREE_MONTHLY_REPLIES} free replies this month. Upgrade to Pro in Settings for unlimited replies.`,
       'error',
     );
+    setBusy(false);
     return;
   }
 
-  generateBtn.disabled = true;
   setStatus('Translating and writing a reply…');
   try {
-    const provider = await chooseProvider(settings, (f) =>
-      setStatus(`Downloading the browser's AI model… ${Math.round(f * 100)}%`),
-    );
+    const provider = await chooseProvider(settings, (f) => {
+      if (id === requestId)
+        setStatus(`Downloading the browser's AI model… ${Math.round(f * 100)}%`);
+    });
     const r = await generateReply(provider, {
       message: text,
       tone,
@@ -132,10 +142,16 @@ async function generate() {
       sellerLanguage: settings.sellerLanguage,
       template: templates.find((t) => t.id === templateSelect.value),
     });
+    if (id !== requestId) return; // The seller has moved on to another message.
     showResult(r, settings.sellerLanguage);
     if (!pro) await saveUsage(recordReply(usage, new Date()));
-    setStatus('');
+    setStatus(
+      provider.supportsLanguage(r.buyerLanguage)
+        ? ''
+        : `The browser's built-in AI is not made for ${languageName(r.buyerLanguage)}: check the reply carefully, or add a free Google AI key in Settings.`,
+    );
   } catch (err) {
+    if (id !== requestId) return;
     const msg = err instanceof Error ? err.message : String(err);
     setStatus(msg, 'error');
     if (err instanceof AIUnavailableError) {
@@ -149,14 +165,14 @@ async function generate() {
       status.append(a);
     }
   } finally {
-    generateBtn.disabled = false;
+    setBusy(false);
     void renderPlan();
   }
 }
 
 async function insert() {
-  const tabId =
-    sourceTabId ?? (await chrome.tabs.query({ active: true, currentWindow: true }))[0]?.id;
+  // Always the page the seller is looking at, never a conversation in a hidden tab.
+  const tabId = (await chrome.tabs.query({ active: true, currentWindow: true }))[0]?.id;
   if (tabId === undefined) {
     setStatus('Open the page with the conversation, then try again.', 'error');
     return;

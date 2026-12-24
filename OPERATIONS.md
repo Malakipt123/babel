@@ -63,10 +63,9 @@ Babelbee reads the latest messages with generic rules (`recentMessages` in
 3. Add or update a test in `src/content/conversation.test.ts`, then release (section 2).
 The seller can always select the message by hand before clicking the button; the selection wins.
 
-### "Google AI rejected the key" for everyone
-Google may have retired the model. Change `DEFAULT_GEMINI_MODEL` in `src/lib/defaults.ts` to a
-current free model (see ai.google.dev/gemini-api/docs/models) and release. Sellers who chose a model
-keep theirs in their settings.
+### "Google has retired the AI model" for everyone
+Change `GEMINI_MODEL` in `src/lib/defaults.ts` to a current free model (see
+ai.google.dev/gemini-api/docs/deprecations) and release. Check that page before every release.
 
 ### Licence keys are not accepted
 Check `POLAR_ORGANIZATION_ID` in `src/lib/license.ts` matches the Polar dashboard

@@ -56,6 +56,12 @@ describe('Polar calls', () => {
     );
   });
 
+  it.each([429, 500, 503])('keeps the licence when Polar answers %i', async (status) => {
+    const err = await validateLicense(state, 9, reply(status, {})).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(Error);
+    expect(err).not.toBeInstanceOf(LicenseError);
+  });
+
   it('keeps the licence when offline (network error is rethrown)', async () => {
     const offline = vi.fn().mockRejectedValue(new TypeError('Failed to fetch'));
     await expect(validateLicense(state, 9, offline as unknown as typeof fetch)).rejects.toThrow(

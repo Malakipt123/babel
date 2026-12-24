@@ -41,6 +41,10 @@ async function post(fetchFn: Fetch, path: string, body: object): Promise<Record<
     body: JSON.stringify({ organization_id: POLAR_ORGANIZATION_ID, ...body }),
   });
   const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+  // Polar being down or busy says nothing about the key: a paying seller must keep Pro.
+  if (res.status >= 500 || res.status === 429 || res.status === 408) {
+    throw new Error('The licence service is busy. Please try again in a few minutes.');
+  }
   if (!res.ok) {
     const detail = typeof data.detail === 'string' ? data.detail : `HTTP ${res.status}`;
     throw new LicenseError(`This licence key was not accepted (${detail}).`);
@@ -66,7 +70,7 @@ export async function validateLicense(state: LicenseState, now: number, fetchFn:
     return data.status === 'granted' ? { ...state, validatedAt: now } : undefined;
   } catch (err) {
     if (err instanceof LicenseError) return undefined;
-    throw err; // Offline or network error: keep the current state within the grace period.
+    throw err; // Offline, network or server error: keep the current state within the grace period.
   }
 }
 

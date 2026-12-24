@@ -1,5 +1,5 @@
 import { AIUnavailableError, chooseProvider } from '../lib/ai';
-import { builtInAvailability } from '../lib/ai/builtin';
+import { builtInAvailability, builtInUnavailableReason } from '../lib/ai/builtin';
 import { languageName, SELLER_LANGUAGES } from '../lib/languages';
 import {
   activateLicense,
@@ -7,10 +7,9 @@ import {
   deactivateLicense,
   isPro,
   licensingConfigured,
-  needsRevalidation,
-  validateLicense,
 } from '../lib/license';
 import {
+  getFreshLicense,
   getLicense,
   getProfile,
   getSettings,
@@ -62,10 +61,10 @@ async function loadSettings() {
   $<HTMLSelectElement>('provider').value = s.provider;
   input('geminiKey').value = s.geminiKey;
 
-  const availability = await builtInAvailability();
+  const availability = await builtInAvailability(s.sellerLanguage);
   $('builtin-status').textContent =
     availability === 'unavailable'
-      ? "The browser's built-in AI is not available on this computer, so Babelbee needs a free Google AI key."
+      ? `${builtInUnavailableReason(s.sellerLanguage)} Babelbee needs a free Google AI key.`
       : `The browser's built-in AI is ${availability === 'available' ? 'ready' : 'supported (it downloads on first use)'}. A Google AI key is optional and usually gives better translations.`;
 }
 
@@ -83,6 +82,7 @@ async function saveSettingsForm(): Promise<void> {
 $('settings-form').onsubmit = async (e) => {
   e.preventDefault();
   await saveSettingsForm();
+  await loadSettings(); // The built-in AI depends on the language just chosen.
   say('settings-status', 'Saved.');
 };
 
@@ -130,8 +130,12 @@ $('profile-form').onsubmit = async (e) => {
   e.preventDefault();
   const p = { customOrders: input('customOrders').checked } as ShopProfile;
   for (const f of PROFILE_TEXT_FIELDS) p[f] = input(f).value.trim();
-  await saveProfile(p);
-  say('profile-status', 'Profile saved.');
+  try {
+    await saveProfile(p);
+    say('profile-status', 'Profile saved.');
+  } catch {
+    say('profile-status', 'Not saved: the profile is too long. Shorten it and try again.', 'error');
+  }
 };
 
 // --- Templates ------------------------------------------------------------------
@@ -183,8 +187,9 @@ $('template-form').onsubmit = async (e) => {
     name: input('template-name').value,
     instructions: $<HTMLTextAreaElement>('template-instructions').value,
   };
+  let next: Template[];
   if (id) {
-    templates = updateTemplate(templates, id, changes);
+    next = updateTemplate(templates, id, changes);
   } else {
     const pro = isPro(await getLicense(), Date.now());
     if (!pro && customTemplateCount(templates) >= FREE_CUSTOM_TEMPLATES) {
@@ -195,9 +200,19 @@ $('template-form').onsubmit = async (e) => {
       );
       return;
     }
-    templates = addTemplate(templates, changes.name, changes.instructions);
+    next = addTemplate(templates, changes.name, changes.instructions);
   }
-  await saveTemplates(templates);
+  try {
+    await saveTemplates(next);
+  } catch {
+    say(
+      'template-status',
+      'Not saved: your templates take too much space. Shorten or delete some and try again.',
+      'error',
+    );
+    return;
+  }
+  templates = next;
   editTemplate();
   renderTemplates();
   say('template-status', 'Template saved.');
@@ -213,15 +228,7 @@ $('template-reset').onclick = async () => {
 // --- Plan and licence -------------------------------------------------------------
 
 async function renderPlan() {
-  let license = await getLicense();
-  if (license && needsRevalidation(license, Date.now())) {
-    try {
-      license = await validateLicense(license, Date.now());
-      await saveLicense(license);
-    } catch {
-      // Offline: keep the stored licence while it is within the grace period.
-    }
-  }
+  const license = await getFreshLicense();
   const pro = isPro(license, Date.now());
   const left = remainingFreeReplies(await getUsage(), new Date());
   $('plan-summary').textContent = pro

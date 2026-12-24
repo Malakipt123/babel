@@ -5,6 +5,7 @@ const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/models';
 export function geminiProvider(apiKey: string, model: string, fetchFn = fetch): AIProvider {
   return {
     name: 'Google Gemini',
+    supportsLanguage: () => true,
     async generate(prompt: Prompt) {
       if (!apiKey) throw new AIUnavailableError('Add your free Google AI key in Settings.');
       let res: Response;
@@ -27,13 +28,21 @@ export function geminiProvider(apiKey: string, model: string, fetchFn = fetch): 
       }
       const data = (await res.json().catch(() => ({}))) as GeminiResponse;
       if (!res.ok) {
-        if (res.status === 400 || res.status === 401 || res.status === 403) {
+        const message = data.error?.message ?? '';
+        if (
+          res.status === 401 ||
+          res.status === 403 ||
+          (res.status === 400 && /api key/i.test(message))
+        ) {
           throw new AIUnavailableError('Google AI rejected the key. Check it in Settings.');
         }
         if (res.status === 429) {
           throw new Error('Google AI free limit reached for now. Try again in a minute.');
         }
-        throw new Error(data.error?.message ?? `Google AI error (HTTP ${res.status}).`);
+        if (res.status === 404) {
+          throw new Error('Google has retired the AI model Babelbee uses. Please update Babelbee.');
+        }
+        throw new Error(message || `Google AI error (HTTP ${res.status}).`);
       }
       const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('');
       if (!text) throw new Error('Google AI returned an empty answer. Please try again.');

@@ -7,6 +7,8 @@ export interface Prompt {
 
 export interface AIProvider {
   name: string;
+  /** False when the provider is not made for this language, so the seller should double-check. */
+  supportsLanguage(code: string): boolean;
   generate(prompt: Prompt): Promise<string>;
 }
 

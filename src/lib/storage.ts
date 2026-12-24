@@ -1,5 +1,5 @@
 import { defaultSettings, EMPTY_PROFILE } from './defaults';
-import type { LicenseState } from './license';
+import { needsRevalidation, validateLicense, type LicenseState } from './license';
 import { DEFAULT_TEMPLATES } from './templates';
 import type { Settings, ShopProfile, Template } from './types';
 import type { Usage } from './usage';
@@ -50,6 +50,19 @@ export async function getLicense(): Promise<LicenseState | undefined> {
 
 export function saveLicense(license: LicenseState | undefined): Promise<void> {
   return license ? chrome.storage.local.set({ license }) : chrome.storage.local.remove('license');
+}
+
+/** The stored licence, checked with Polar again when the last check is old. */
+export async function getFreshLicense(now = Date.now()): Promise<LicenseState | undefined> {
+  const license = await getLicense();
+  if (!license || !needsRevalidation(license, now)) return license;
+  try {
+    const fresh = await validateLicense(license, now);
+    await saveLicense(fresh);
+    return fresh;
+  } catch {
+    return license; // Offline or Polar down: keep it while within the grace period.
+  }
 }
 
 /** Text the seller sent from a page with "Reply with Babelbee", waiting for the side panel. */

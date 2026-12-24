@@ -30,7 +30,6 @@ export type ProviderChoice = 'auto' | 'builtin' | 'gemini';
 export interface Settings {
   provider: ProviderChoice;
   geminiKey: string;
-  geminiModel: string;
   /** BCP 47 code of the language the seller reads, e.g. "pt". */
   sellerLanguage: string;
   defaultTone: Tone;
