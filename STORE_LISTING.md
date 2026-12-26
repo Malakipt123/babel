@@ -8,13 +8,13 @@ As descrições longas têm mais de 250 caracteres (mínimo pedido pela Edge).
 - **Categoria:** Productivity
 - **Site:** https://babelbee.pages.dev (ajustar)
 - **Política de privacidade:** https://babelbee.pages.dev/privacy.html
-- **Email de suporte:** babelbee.hello@gmail.com (ajustar)
+- **Email de suporte:** PREENCHER com um email que controla
 
 ---
 
 ## 🇬🇧 English
 
-**Short:** Translate buyer messages and reply in their language in seconds. For Etsy, eBay, Vinted & Depop sellers. No API key.
+**Short:** Translate buyer messages and reply in their language in seconds. For Etsy, eBay, Vinted & Depop sellers. You always press send.
 
 **Long:**
 
@@ -27,10 +27,10 @@ Select a buyer's message on any website, right-click "Reply with Babelbee", and 
 
 WHY SELLERS USE IT
 • Works everywhere you sell: Etsy, eBay, Vinted, Depop, Amazon, Shopify inbox, email
-• No API key and no setup: uses the AI built into your browser
+• No monthly AI bill: uses your browser's built-in AI where supported, or your own free Google AI key
 • Knows your shop: processing times, shipping, returns. It never invents promises you didn't make
 • Ready-made templates: where is my order, shipping delays, custom orders, returns, damaged items, offers, review requests
-• Private by design: your messages stay in your browser. No servers, no tracking
+• No Babelbee servers, no tracking: messages are handled in your browser, or sent straight to Google if you use your own key
 • Safe: no bots, no auto-sending, no automation. You review and send every message yourself
 
 PLANS
@@ -55,7 +55,7 @@ Selecione a mensagem do comprador em qualquer site, clique com o botão direito 
 • Uma resposta simpática na língua do comprador, com as políticas reais da sua loja
 • Uma tradução de volta, para saber sempre exatamente o que está a enviar
 
-Funciona no Etsy, eBay, Vinted, Depop, Amazon e email. Sem chave de API: usa a IA integrada no browser. As mensagens ficam no seu browser. Nunca envia nada sozinho: é você quem revê e envia.
+Funciona no Etsy, eBay, Vinted, Depop, Amazon e email. Usa a IA integrada no browser, quando suporta a sua língua, ou a sua chave grátis do Google AI (nesse caso, as mensagens vão diretamente para a Google). Nunca envia nada sozinho: é você quem revê e envia.
 
 Grátis: 15 respostas por mês. Pro: ilimitado.
 O Babelbee é uma ferramenta independente, sem ligação ao Etsy, eBay, Vinted, Depop ou Amazon.
@@ -75,7 +75,7 @@ Selecciona el mensaje del comprador en cualquier web, haz clic derecho en "Respo
 • Una respuesta amable en el idioma del comprador, basada en las políticas reales de tu tienda
 • Una traducción de vuelta, para que sepas siempre lo que envías
 
-Funciona en Etsy, eBay, Vinted, Depop, Amazon y email. Sin clave de API: usa la IA integrada del navegador. Tus mensajes se quedan en tu navegador. Nunca envía nada solo: tú revisas y envías.
+Funciona en Etsy, eBay, Vinted, Depop, Amazon y email. Usa la IA integrada del navegador, si está disponible, o tu clave gratuita de Google AI (en ese caso, los mensajes van directamente a Google). Nunca envía nada solo: tú revisas y envías.
 
 Gratis: 15 respuestas al mes. Pro: ilimitado.
 Babelbee es una herramienta independiente, sin relación con Etsy, eBay, Vinted, Depop o Amazon.
@@ -95,7 +95,7 @@ Sélectionnez le message d'un acheteur sur n'importe quel site, faites un clic d
 • Une réponse chaleureuse dans la langue de l'acheteur, basée sur les vraies conditions de votre boutique
 • Une traduction retour, pour toujours savoir ce que vous envoyez
 
-Fonctionne sur Etsy, eBay, Vinted, Depop, Amazon et par email. Sans clé d'API : utilise l'IA intégrée au navigateur. Vos messages restent dans votre navigateur. N'envoie jamais rien tout seul : c'est vous qui vérifiez et envoyez.
+Fonctionne sur Etsy, eBay, Vinted, Depop, Amazon et par email. Utilise l'IA intégrée au navigateur, si elle est disponible, ou votre clé Google AI gratuite (dans ce cas, les messages vont directement à Google). N'envoie jamais rien tout seul : c'est vous qui vérifiez et envoyez.
 
 Gratuit : 15 réponses par mois. Pro : illimité.
 Babelbee est un outil indépendant, sans lien avec Etsy, eBay, Vinted, Depop ou Amazon.
@@ -115,7 +115,7 @@ Markiere die Nachricht eines Käufers auf einer beliebigen Website, klicke mit d
 • Eine freundliche Antwort in der Sprache des Käufers, basierend auf den echten Richtlinien deines Shops
 • Eine Rückübersetzung, damit du immer genau weißt, was du sendest
 
-Funktioniert auf Etsy, eBay, Vinted, Depop, Amazon und per E-Mail. Kein API-Schlüssel nötig: nutzt die im Browser integrierte KI. Deine Nachrichten bleiben in deinem Browser. Sendet nie etwas selbstständig: Du prüfst und sendest.
+Funktioniert auf Etsy, eBay, Vinted, Depop, Amazon und per E-Mail. Nutzt die im Browser integrierte KI, falls verfügbar, oder deinen kostenlosen Google-AI-Schlüssel (dann gehen die Nachrichten direkt an Google). Sendet nie etwas selbstständig: Du prüfst und sendest.
 
 Kostenlos: 15 Antworten pro Monat. Pro: unbegrenzt.
 Babelbee ist ein unabhängiges Tool und steht in keiner Verbindung zu Etsy, eBay, Vinted, Depop oder Amazon.
@@ -135,7 +135,7 @@ Seleziona il messaggio di un acquirente su qualsiasi sito, fai clic destro su "R
 • Una risposta cordiale nella lingua dell'acquirente, basata sulle vere politiche del tuo negozio
 • Una traduzione di ritorno, per sapere sempre cosa stai inviando
 
-Funziona su Etsy, eBay, Vinted, Depop, Amazon ed email. Nessuna chiave API: usa l'IA integrata nel browser. I tuoi messaggi restano nel tuo browser. Non invia mai nulla da solo: sei tu a controllare e inviare.
+Funziona su Etsy, eBay, Vinted, Depop, Amazon ed email. Usa l'IA integrata nel browser, se supporta la tua lingua, o la tua chiave gratuita di Google AI (in tal caso i messaggi vanno direttamente a Google). Non invia mai nulla da solo: sei tu a controllare e inviare.
 
 Gratis: 15 risposte al mese. Pro: illimitato.
 Babelbee è uno strumento indipendente, non affiliato a Etsy, eBay, Vinted, Depop o Amazon.
@@ -155,7 +155,7 @@ Zaznacz wiadomość kupującego na dowolnej stronie, kliknij prawym przyciskiem 
 • Uprzejmą odpowiedź w języku kupującego, zgodną z zasadami Twojego sklepu
 • Tłumaczenie zwrotne, abyś zawsze wiedział, co wysyłasz
 
-Działa na Etsy, eBay, Vinted, Depop, Amazon i w e-mailu. Bez klucza API: korzysta z AI wbudowanej w przeglądarkę. Twoje wiadomości zostają w przeglądarce. Nigdy nie wysyła niczego samodzielnie: to Ty sprawdzasz i wysyłasz.
+Działa na Etsy, eBay, Vinted, Depop, Amazon i w e-mailu. Korzysta z AI wbudowanej w przeglądarkę, jeśli obsługuje Twój język, albo z Twojego darmowego klucza Google AI (wtedy wiadomości trafiają bezpośrednio do Google). Nigdy nie wysyła niczego samodzielnie: to Ty sprawdzasz i wysyłasz.
 
 Darmowy: 15 odpowiedzi miesięcznie. Pro: bez limitu.
 Babelbee to niezależne narzędzie, niepowiązane z Etsy, eBay, Vinted, Depop ani Amazon.
@@ -168,6 +168,6 @@ Babelbee to niezależne narzędzie, niepowiązane z Etsy, eBay, Vinted, Depop an
 2. "Right-click on any marketplace": menu de contexto aberto numa página de mensagens
 3. "Knows your shop policies": página de opções, perfil da loja
 4. "Templates for everyday questions": lista de modelos
-5. "Private. No API key. No bots.": ícones de privacidade e segurança
+5. "No tracking. No bots. You press send.": ícones de privacidade e segurança
 
 > Traduções são rascunhos: pedir revisão a um nativo quando possível. Na Edge, cada língua é adicionada como listagem separada no Partner Center.

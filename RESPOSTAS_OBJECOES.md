@@ -12,7 +12,7 @@ Respostas em inglês; adaptar à língua do comentário (o próprio Babelbee ser
 > You totally can! The difference is it's one step instead of four: it translates the buyer's message, writes the reply in their language using your shop's policies (shipping times, returns), and shows you a back-translation so you know exactly what you're sending.
 
 **"Why not ChatGPT?"**
-> ChatGPT works too, but you'd have to copy, paste, explain your shop policies every time, translate and copy back. Babelbee remembers your policies and works with a right-click, and it doesn't need an account or an API key.
+> ChatGPT works too, but you'd have to copy, paste, explain your shop policies every time, translate and copy back. Babelbee remembers your policies and works with a right-click.
 
 **"Etsy already has an AI assistant."**
 > True, and it's great if you have it! Right now it's limited to some US sellers and only works inside Etsy. Babelbee is for sellers outside the US and for anyone who also sells on Vinted, eBay, Depop or by email.
@@ -21,7 +21,7 @@ Respostas em inglês; adaptar à língua do comentário (o próprio Babelbee ser
 > It doesn't automate anything: no auto-sending, no clicking, no bots. It only writes text into the reply box (or the side panel) and you press send yourself. To the marketplace it looks exactly like you typing.
 
 **"What happens to my messages / data?"**
-> They stay in your browser. It uses the AI built into Chrome/Edge, so messages are processed on your computer. No servers, no tracking. If you choose to use your own Google AI key, messages go directly from your browser to Google.
+> There are no Babelbee servers and no tracking. With the browser's built-in AI, messages are processed on your computer. If you use your own free Google AI key, they go straight from your browser to Google, which may use them to improve its products (other rules apply in the EEA, Switzerland and the UK).
 
 **"AI replies sound robotic."**
 > Agreed, that's the biggest risk! You can choose a tone (friendly, professional, short), add your own templates, and edit before sending. What would make a reply sound like *you*? That would really help me.
