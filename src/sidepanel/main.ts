@@ -2,6 +2,7 @@ import { AIUnavailableError, chooseProvider, generateReply } from '../lib/ai';
 import { insertIntoFocusedField } from '../lib/insert';
 import { languageName } from '../lib/languages';
 import { CHECKOUT_URLS, isPro } from '../lib/license';
+import { samePlace, type Place } from '../lib/place';
 import {
   getFreshLicense,
   getPending,
@@ -26,6 +27,12 @@ const reply = $<HTMLTextAreaElement>('reply');
 let tone: Tone = 'friendly';
 /** Goes up with each new message or request, so a late answer never lands under another buyer. */
 let requestId = 0;
+/** Where the buyer message came from; unknown for pasted text until a reply is requested. */
+let source: Place | undefined;
+/** The conversation the reply on screen was written for. */
+let replyPlace: Place | undefined;
+/** Another place where the seller was warned and may still choose to insert. */
+let warnedPlace: Place | undefined;
 let lastPendingAt = 0;
 
 function setStatus(text: string, kind: 'info' | 'error' = 'info') {
@@ -36,6 +43,24 @@ function setStatus(text: string, kind: 'info' | 'error' = 'info') {
 function setBusy(busy: boolean) {
   generateBtn.disabled = busy;
   $<HTMLButtonElement>('again').disabled = busy;
+}
+
+/** The message changed: drop the reply on screen and any answer still on its way. */
+function discardReply() {
+  requestId++;
+  result.hidden = true;
+  setStatus('');
+  setBusy(false);
+}
+
+/** The conversation the seller is looking at now. */
+async function currentPlace(): Promise<Place | undefined> {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (tab?.id === undefined) return undefined;
+  const page = await chrome.tabs
+    .sendMessage(tab.id, { type: 'babelbee:page' })
+    .catch(() => undefined);
+  return { tabId: tab.id, page: page ?? tab.url };
 }
 
 function renderTones() {
@@ -84,10 +109,9 @@ function applyPending(pending: PendingMessage | undefined) {
   if (!pending || pending.at <= lastPendingAt) return;
   lastPendingAt = pending.at;
   message.value = pending.text;
-  requestId++;
+  source = pending.tabId ? { tabId: pending.tabId, page: pending.page } : undefined;
+  discardReply();
   if (pending.tabId) void chrome.action.setBadgeText({ tabId: pending.tabId, text: '' });
-  result.hidden = true;
-  setStatus('');
   message.focus();
 }
 
@@ -112,25 +136,23 @@ async function generate() {
   }
   setBusy(true);
   const id = ++requestId;
-  const [settings, profile, templates, license, usage] = await Promise.all([
-    getSettings(),
-    getProfile(),
-    getTemplates(),
-    getFreshLicense(),
-    getUsage(),
-  ]);
-  const pro = isPro(license, Date.now());
-  if (!pro && remainingFreeReplies(usage, new Date()) === 0) {
-    setStatus(
-      `You have used your ${FREE_MONTHLY_REPLIES} free replies this month. Upgrade to Pro in Settings for unlimited replies.`,
-      'error',
-    );
-    setBusy(false);
-    return;
-  }
-
   setStatus('Translating and writing a reply…');
   try {
+    const place = source ?? (await currentPlace());
+    if (id === requestId) source = place; // "Try again" stays tied to the same conversation.
+    const [settings, profile, templates, license, usage] = await Promise.all([
+      getSettings(),
+      getProfile(),
+      getTemplates(),
+      getFreshLicense(),
+      getUsage(),
+    ]);
+    const pro = isPro(license, Date.now());
+    if (!pro && remainingFreeReplies(usage, new Date()) === 0) {
+      throw new Error(
+        `You have used your ${FREE_MONTHLY_REPLIES} free replies this month. Upgrade to Pro in Settings for unlimited replies.`,
+      );
+    }
     const provider = await chooseProvider(settings, (f) => {
       if (id === requestId)
         setStatus(`Downloading the browser's AI model… ${Math.round(f * 100)}%`);
@@ -143,8 +165,10 @@ async function generate() {
       template: templates.find((t) => t.id === templateSelect.value),
     });
     if (id !== requestId) return; // The seller has moved on to another message.
+    replyPlace = place;
+    warnedPlace = undefined;
     showResult(r, settings.sellerLanguage);
-    if (!pro) await saveUsage(recordReply(usage, new Date()));
+    if (!pro) await saveUsage(recordReply(await getUsage(), new Date()));
     setStatus(
       provider.supportsLanguage(r.buyerLanguage)
         ? ''
@@ -165,18 +189,28 @@ async function generate() {
       status.append(a);
     }
   } finally {
-    setBusy(false);
+    if (id === requestId) setBusy(false);
     void renderPlan();
   }
 }
 
 async function insert() {
   // Always the page the seller is looking at, never a conversation in a hidden tab.
-  const tabId = (await chrome.tabs.query({ active: true, currentWindow: true }))[0]?.id;
-  if (tabId === undefined) {
+  const place = await currentPlace();
+  if (!place) {
     setStatus('Open the page with the conversation, then try again.', 'error');
     return;
   }
+  const alreadyWarned = warnedPlace && samePlace(warnedPlace, place);
+  if (replyPlace && !samePlace(replyPlace, place) && !alreadyWarned) {
+    warnedPlace = place;
+    setStatus(
+      'This reply was written for another conversation. Go back to it, or press “Insert into page” again to use it here anyway.',
+      'error',
+    );
+    return;
+  }
+  const { tabId } = place;
   try {
     let outcome: 'inserted' | 'no-field';
     try {
@@ -206,6 +240,11 @@ async function insert() {
   }
 }
 
+message.addEventListener('input', (e) => {
+  // Pasted text may be from another buyer; small edits keep the original conversation.
+  if ((e as InputEvent).inputType === 'insertFromPaste' || !message.value) source = undefined;
+  discardReply();
+});
 generateBtn.onclick = () => void generate();
 $('again').onclick = () => void generate();
 $('copy').onclick = async () => {

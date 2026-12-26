@@ -16,11 +16,11 @@ chrome.runtime.onInstalled.addListener(({ reason }) => {
 });
 
 /** Opens the side panel on a tab and hands it the buyer's message. */
-function openPanel(tabId: number, text: string) {
+function openPanel(tabId: number, text: string, page?: string) {
   // Open first, without awaiting anything: Chrome only allows it during the user's click.
   const opening = chrome.sidePanel.open({ tabId });
   void chrome.storage.session.set({
-    pending: { text: normalizeSelection(text), tabId, at: Date.now() },
+    pending: { text: normalizeSelection(text), tabId, page, at: Date.now() },
   });
   opening.catch(() => {
     // Chrome refused (no user gesture): point the seller at the toolbar icon instead.
@@ -30,11 +30,12 @@ function openPanel(tabId: number, text: string) {
 }
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {
-  if (info.menuItemId === MENU_ID && tab?.id) openPanel(tab.id, info.selectionText ?? '');
+  if (info.menuItemId === MENU_ID && tab?.id)
+    openPanel(tab.id, info.selectionText ?? '', info.pageUrl);
 });
 
 // The "🐝 Babelbee" button that the content script adds next to marketplace reply boxes.
 chrome.runtime.onMessage.addListener((msg, sender) => {
   if (msg?.type === 'babelbee:open' && sender.tab?.id)
-    openPanel(sender.tab.id, String(msg.text ?? ''));
+    openPanel(sender.tab.id, String(msg.text ?? ''), msg.page);
 });

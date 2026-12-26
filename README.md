@@ -10,10 +10,10 @@ Ver `RESEARCH.md` para a validação e o porquê deste posicionamento.
 
 ## Posicionamento (o que nos diferencia)
 
-1. **Sem chave de API, sem custos para o utilizador** — IA local do Chrome. Os concorrentes exigem chave OpenAI.
+1. **Sem mensalidade de IA** — IA local do Chrome (en, es, fr, de, ja) ou chave grátis do Google AI. Os concorrentes exigem chave OpenAI.
 2. **Multilingue de raiz** — para os milhões de vendedores fora dos EUA (a IA nativa do Etsy é só beta nos EUA).
 3. **Todas as plataformas numa só extensão** — a IA nativa do Etsy/eBay só funciona dentro de cada um.
-4. **Privado e seguro contra banimentos** — nada sai do browser e nunca envia nem automatiza ações.
+4. **Privado e seguro contra banimentos** — sem servidores nossos (com chave Google, as mensagens vão diretamente para a Google) e nunca envia nem automatiza ações.
 
 ## Arquitetura de custo zero
 

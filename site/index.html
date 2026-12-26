@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Babelbee — Reply to buyers in any language, in seconds</title>
-<meta name="description" content="Free browser extension for Etsy, eBay & Vinted sellers. Understand any buyer message and send a perfect reply in their language. No API key.">
+<meta name="description" content="Free browser extension for Etsy, eBay & Vinted sellers. Understand any buyer message and send a perfect reply in their language. You always press send.">
 <meta property="og:title" content="Babelbee — Every buyer, every language. Answered in seconds.">
-<meta property="og:description" content="Translate buyer messages and draft replies in their language, using your shop's real policies. No API key. Private.">
+<meta property="og:description" content="Translate buyer messages and draft replies in their language, using your shop's real policies. You always press send.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <meta property="og:image" content="og.png">
 <style>
@@ -31,6 +31,7 @@
   .btn { display: inline-block; background: var(--honey); color: var(--honey-ink); font-weight: 700;
     text-decoration: none; padding: 14px 26px; border-radius: 999px; transition: transform .15s; }
   .btn:hover { transform: translateY(-2px); }
+  .btn[aria-disabled] { opacity: .6; cursor: default; transform: none; }
   .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
   .hero { padding: 48px 0 32px; text-align: center; }
   .eyebrow { display: inline-block; background: var(--honey-soft); color: var(--ink);
@@ -81,7 +82,7 @@
     <h1 id="h-title">Every buyer, every language. Answered in seconds.</h1>
     <p class="lead" id="h-lead">Babelbee reads your buyer's message, translates it for you, and writes a friendly reply in <em>their</em> language — using your shop's real policies. You check it, you click send.</p>
     <a class="btn waitlist" href="#" id="h-cta">Join the waitlist — it's free</a>
-    <p class="small">Lifetime deal for the first 50 sellers · No API key · Private by design</p>
+    <p class="small">Lifetime deal for the first 50 sellers · Free plan · You always press send</p>
 
     <div class="demo">
       <div class="card bubble"><span class="tag">🇩🇪 Buyer writes</span>„Hallo! Wann kommt meine Bestellung an? Ich brauche sie bis Samstag für ein Geschenk.“</div>
@@ -113,8 +114,8 @@
     <div class="grid3">
       <div class="card"><h3>🗣️ Speaks your buyer's language</h3><p>Replies in all major languages, with a back-translation so you always know what you send.</p></div>
       <div class="card"><h3>🏪 Knows your shop</h3><p>Add processing times, shipping and returns once. Babelbee never invents promises you didn't make.</p></div>
-      <div class="card"><h3>🔑 No API key, no setup</h3><p>Runs on the AI built into your browser. No OpenAI account, no usage bills.</p></div>
-      <div class="card"><h3>🔒 Private by design</h3><p>Conversations stay in your browser. No servers, no tracking, no data selling.</p></div>
+      <div class="card"><h3>🔑 No monthly AI bill</h3><p>Uses the AI built into your browser where it's supported, or your own free Google AI key.</p></div>
+      <div class="card"><h3>🔒 No Babelbee servers</h3><p>Messages are handled in your browser, or sent straight to Google if you use your own key. No tracking, no data selling.</p></div>
       <div class="card"><h3>🛡️ No risky automation</h3><p>No bots, no auto-sending, no auto-offers. Just faster writing — you stay in control.</p></div>
       <div class="card"><h3>🧩 Every marketplace</h3><p>Etsy, eBay, Vinted, Depop, Amazon, Shopify inbox, email. One tool everywhere you sell.</p></div>
     </div>
@@ -153,7 +154,7 @@
     <details><summary>Will this get my shop banned?</summary><p>Babelbee doesn't automate anything: it never clicks, sends, follows or relists. It only writes text that you review and send yourself.</p></details>
     <details><summary>Which browsers?</summary><p>Microsoft Edge and Google Chrome on desktop. Firefox is on the roadmap.</p></details>
     <details><summary>Does it work alongside Etsy's own AI assistant?</summary><p>Yes. Etsy's assistant only works inside Etsy. Babelbee works on every marketplace and in every language.</p></details>
-    <details><summary>Where is my data stored?</summary><p>In your browser. Your shop profile and templates are saved locally. Messages are processed on your device, or sent directly to Google only if you choose to use your own key.</p></details>
+    <details><summary>Where is my data stored?</summary><p>In your browser. Your shop profile and templates are saved locally. Messages are processed on your device, or sent directly to Google only if you choose to use your own key. On Google's free plan, Google may use these messages and replies to improve its products, and people may review them; other rules apply in the EEA, Switzerland and the UK. <a href="privacy.html">Details</a>.</p></details>
     <details><summary>Is Babelbee affiliated with Etsy, eBay or Vinted?</summary><p>No. Babelbee is an independent tool. All trademarks belong to their owners.</p></details>
   </section>
 
@@ -172,16 +173,15 @@
 </div>
 
 <script>
-  // Fill these in before deploying.
-  const WAITLIST_URL = "https://tally.so/r/REPLACE_ME";
-  const CONTACT_EMAIL = "babelbee.hello@gmail.com";
+  // Fill these in before launch, with a form and a mailbox you control.
+  const WAITLIST_URL = "";
+  const CONTACT_EMAIL = "";
 
-  // Until the form link is filled in, the buttons open an email instead of a broken page.
-  const waitlist = WAITLIST_URL.includes("REPLACE_ME")
-    ? "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent("Babelbee waitlist")
-    : WAITLIST_URL;
-  document.querySelectorAll(".waitlist").forEach(a => { a.href = waitlist; a.target = "_blank"; a.rel = "noopener"; });
-  document.getElementById("contact").href = "mailto:" + CONTACT_EMAIL;
+  document.querySelectorAll(".waitlist").forEach(a => {
+    if (WAITLIST_URL) { a.href = WAITLIST_URL; a.target = "_blank"; a.rel = "noopener"; }
+    else { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.textContent = "Waitlist opens soon"; }
+  });
+  document.getElementById("contact").href = CONTACT_EMAIL ? "mailto:" + CONTACT_EMAIL : "https://github.com/Malakipt123/babel/issues";
 
   const HERO = {
     en: ["Every buyer, every language. Answered in seconds.", "Babelbee reads your buyer's message, translates it for you, and writes a friendly reply in <em>their</em> language — using your shop's real policies. You check it, you click send.", "Join the waitlist — it's free"],
@@ -197,7 +197,7 @@
     const t = HERO[l] || HERO.en;
     document.getElementById("h-title").textContent = t[0];
     document.getElementById("h-lead").innerHTML = t[1];
-    document.getElementById("h-cta").textContent = t[2];
+    if (WAITLIST_URL) document.getElementById("h-cta").textContent = t[2];
     document.documentElement.lang = l;
     sel.value = l;
   }

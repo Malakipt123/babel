@@ -8,7 +8,7 @@ Tone: warm, simple, seller-to-seller. No hype words ("revolutionary", "game-chan
 ## SEO
 
 - **Title tag (≤60):** Babelbee — Reply to buyers in any language, in seconds
-- **Meta description (≤155):** Free Chrome extension for Etsy, eBay & Vinted sellers. Understand any buyer message and send a perfect reply in their language. No API key.
+- **Meta description (≤155):** Free Chrome extension for Etsy, eBay & Vinted sellers. Understand any buyer message and send a perfect reply in their language. You always press send.
 - **Primary keywords:** reply to etsy messages, translate buyer messages, etsy seller tools, vinted reply, ebay customer messages, multilingual customer service
 
 ---
@@ -23,7 +23,7 @@ Babelbee reads your buyer's message, translates it for you, and writes a friendl
 
 **[ Join the waitlist — it's free ]**   *Lifetime deal for the first 50 sellers*
 
-Small print under button: Works in Chrome. No API key. Your messages never leave your browser.
+Small print under button: Works in Chrome and Edge. Free plan. You always press send.
 
 **Hero visual (spec):** split screen — left: German buyer message "Hallo! Wann kommt meine Bestellung an?…"; middle: Babelbee panel showing "🇩🇪 → 🇵🇹 Olá! Quando chega a minha encomenda?"; right: reply in German + small back-translation underneath.
 
@@ -55,11 +55,11 @@ Replies in 30+ languages, with a back-translation so you always know what you're
 ### 🏪 Knows your shop
 Add your processing times, shipping and return policy once. Babelbee never invents promises you didn't make.
 
-### 🔑 No API key. No setup.
-Runs on the AI built into Chrome. Other tools make you create an OpenAI account and pay for usage. We don't.
+### 🔑 No monthly AI bill
+Uses the AI built into your browser where it's supported, or your own free Google AI key.
 
 ### 🔒 Private by design
-Your conversations stay in your browser. No servers, no tracking, no data selling.
+Messages are handled in your browser, or sent straight to Google if you use your own key. No Babelbee servers, no tracking, no data selling.
 
 ### 🛡️ Safe for your account
 No bots, no auto-sending, no automation that marketplaces ban. Just faster typing — you stay in control.
@@ -100,7 +100,7 @@ Note under table: Prices in USD. Taxes handled by our payment partner. Cancel an
 Yes. The free plan gives you 15 replies every month, forever. Upgrade only if you need more.
 
 **Do I need an OpenAI or Gemini account?**
-No. Babelbee uses the AI built into recent versions of Chrome. If your computer doesn't support it, you can optionally paste a free Google AI key — we'll show you how in 1 minute.
+Often not. The AI built into recent browsers works for sellers who read English, Spanish, French, German or Japanese on a capable computer. Otherwise you paste a free Google AI key.
 
 **Will this get my shop banned?**
 Babelbee doesn't automate anything: it never clicks, sends, follows or relists. It only writes text that you review and send yourself.

@@ -16,3 +16,7 @@
 - Pro is rechecked from the side panel too, and is kept when Polar is down or busy.
 - A late answer never appears under another buyer's message; "Insert into page" writes only to the visible tab.
 - Clear message when a template or the profile is too long to save.
+- "Insert into page" warns before writing a reply into a different conversation than the one it was written for.
+- Editing or pasting over the buyer message drops the old reply; a failed read no longer locks the panel.
+- Says plainly when messages go to Google and what its free plan does with them; removed "No API key" claims.
+- Site: no invented contact address; the waitlist buttons stay off until a form link is set.

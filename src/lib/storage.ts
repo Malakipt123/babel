@@ -69,6 +69,7 @@ export async function getFreshLicense(now = Date.now()): Promise<LicenseState | 
 export interface PendingMessage {
   text: string;
   tabId?: number;
+  page?: string;
   at: number;
 }
 

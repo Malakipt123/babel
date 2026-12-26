@@ -3,7 +3,7 @@
   "name": "Babelbee: Reply to Buyers in Any Language",
   "short_name": "Babelbee",
   "version": "0.0.0",
-  "description": "Translate buyer messages and reply in their language in seconds. For marketplace sellers. No API key.",
+  "description": "Translate buyer messages and reply in their language in seconds. For marketplace sellers. You always press send.",
   "minimum_chrome_version": "116",
   "icons": {
     "16": "icons/icon-16.png",

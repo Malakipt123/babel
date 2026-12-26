@@ -28,7 +28,7 @@ function button(): HTMLDivElement {
   b.addEventListener('click', () => {
     const selected = normalizeSelection(window.getSelection()?.toString() ?? '');
     const text = selected || normalizeSelection(recentMessages(document, composer));
-    void chrome.runtime.sendMessage({ type: 'babelbee:open', text });
+    void chrome.runtime.sendMessage({ type: 'babelbee:open', text, page: location.href });
   });
   document.documentElement.append(host);
   return host;
@@ -61,6 +61,7 @@ window.addEventListener('scroll', place, { passive: true, capture: true });
 window.addEventListener('resize', place, { passive: true });
 
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
+  if (msg?.type === 'babelbee:page') sendResponse(location.href);
   if (msg?.type !== 'babelbee:insert') return;
   const target = composer?.isConnected ? composer : null;
   sendResponse(insertIntoFocusedField(String(msg.text), target));
